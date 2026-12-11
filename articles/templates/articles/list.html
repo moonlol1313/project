@@ -1,0 +1,21 @@
+{% extends "articles/base.html" %}
+{% block title %}Публикации{% endblock %}
+{% block content %}
+    <h1>Публикации</h1>
+    <p>
+        <a class="btn" href="{% url 'article_create' %}">Создать статью</a>
+        <a href="{% url 'api_articles' %}" style="margin-left: 12px;">JSON API</a>
+    </p>
+    {% if articles %}
+        {% for article in articles %}
+            <div class="card">
+                <h2>{{ article.title }}</h2>
+                <div class="meta">ID: {{ article.id }} | Дата: {{ article.created_at|date:"d.m.Y H:i" }}</div>
+                <p>{{ article.content }}</p>
+                <a href="{% url 'article_edit' article.id %}">Редактировать</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Статей пока нет.</p>
+    {% endif %}
+{% endblock %}

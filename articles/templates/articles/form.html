@@ -1,0 +1,13 @@
+{% extends "articles/base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+    <h1>{{ page_title }}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button class="btn" type="submit">{{ submit_text }}</button>
+            <a href="{% url 'article_list' %}">Назад к списку</a>
+        </div>
+    </form>
+{% endblock %}
